@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MAHIJA — considered essentials, made to be worn on repeat."
+    />
+    <meta name="theme-color" content="#111110" />
+    <title>MAHIJA — Considered essentials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #111110;
+        --panel: #191918;
+        --paper: #f0eee8;
+        --muted: #9a9993;
+        --line: rgba(240, 238, 232, 0.16);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", Arial, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 84px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-size: 14px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      button {
+        border: 0;
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 5;
+        top: 0;
+        left: 0;
+        display: grid;
+        width: 100%;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        padding: 22px 6.1%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 29px;
+        justify-self: center;
+      }
+
+      .nav-links a {
+        padding: 4px 0;
+        background: none;
+        color: rgba(255, 255, 255, 0.86);
+        cursor: pointer;
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        transition: color 180ms ease;
+      }
+
+      .nav-links a:hover {
+        color: #d4c7b1;
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-self: start;
+        white-space: nowrap;
+      }
+
+      .wordmark img {
+        display: block;
+        width: 54px;
+        height: 54px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .wordmark span {
+        color: var(--paper);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+      }
+
+      .footer-brand img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        color: var(--paper);
+        cursor: pointer;
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(790px, 91svh);
+        align-items: flex-end;
+        overflow: hidden;
+        background: #252321;
+      }
+
+      .hero::before,
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+      }
+
+      .hero::before {
+        background-image: url("assets/hero-look.png");
+        background-position: right center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        -webkit-mask-image: linear-gradient(90deg, transparent 52%, #000 76%);
+        mask-image: linear-gradient(90deg, transparent 52%, #000 76%);
+      }
+
+      .hero::after {
+        background:
+          linear-gradient(
+            90deg,
+            #111110 0%,
+            #111110 44%,
+            rgba(17, 17, 16, 0.96) 58%,
+            rgba(17, 17, 16, 0.78) 66%,
+            rgba(17, 17, 16, 0.42) 75%,
+            rgba(17, 17, 16, 0.1) 84%,
+            transparent 92%
+          ),
+          linear-gradient(0deg, rgba(10, 10, 9, 0.62), transparent 55%);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding: 0 10.4% 8.6%;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: #d2c5ad;
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .hero h1 {
+        max-width: 650px;
+        margin-bottom: 18px;
+        font-family: var(--serif);
+        font-size: clamp(52px, 8vw, 106px);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .hero-copy {
+        max-width: 340px;
+        margin-bottom: 30px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 47px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 24px;
+        border: 1px solid var(--paper);
+        background: var(--paper);
+        color: #171715;
+        cursor: pointer;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .button:hover {
+        border-color: #d3c9b8;
+        background: #d3c9b8;
+      }
+
+      .button--outline {
+        background: transparent;
+        color: var(--paper);
+      }
+
+      .button--outline:hover {
+        color: var(--ink);
+      }
+
+      .hero-index {
+        position: absolute;
+        right: 6.1%;
+        bottom: 8.8%;
+        z-index: 1;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+      }
+
+      .section {
+        padding: 112px 8.3%;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 37px;
+      }
+
+      .section-heading .eyebrow {
+        margin-bottom: 12px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 0;
+        font-family: var(--serif);
+        font-size: clamp(36px, 4.5vw, 58px);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--line);
+        color: var(--paper);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .text-link span {
+        font-size: 15px;
+        transition: transform 180ms ease;
+      }
+
+      .text-link:hover span {
+        transform: translateX(4px);
+      }
+
+      .collection-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .collection-card {
+        position: relative;
+        min-height: 520px;
+        overflow: hidden;
+        background: #292725;
+      }
+
+      .collection-card img {
+        width: 100%;
+        height: 100%;
+        min-height: 520px;
+        object-fit: contain;
+      }
+
+      .collection-card::after {
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(0deg, rgba(9, 9, 8, 0.65), transparent);
+        content: "";
+      }
+
+      .collection-card-copy {
+        position: absolute;
+        z-index: 1;
+        right: 32px;
+        bottom: 31px;
+        left: 32px;
+      }
+
+      .collection-card-copy p {
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .collection-card-copy h3 {
+        margin-bottom: 0;
+        font-family: var(--serif);
+        font-size: 38px;
+        font-weight: 400;
+      }
+
+      .designs-section {
+        padding-top: 39px;
+      }
+
+      .design-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 17px;
+      }
+
+      .design-image {
+        display: block;
+        aspect-ratio: 0.76;
+        overflow: hidden;
+        background: var(--panel);
+      }
+
+      .design-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .design-info {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+      }
+
+      .design-info h3 {
+        margin-bottom: 5px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .design-info p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .story {
+        display: grid;
+        min-height: 580px;
+        grid-template-columns: 1fr 1fr;
+        background: #1b1b19;
+      }
+
+      .story-image {
+        min-height: 580px;
+        background-color: #1b1b19;
+        background:
+          linear-gradient(0deg, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.07)),
+          url("assets/heritage-portrait.png") center / contain;
+        background-repeat: no-repeat;
+      }
+
+      .story-copy {
+        display: flex;
+        max-width: 600px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 76px clamp(36px, 8vw, 120px);
+      }
+
+      .story-copy h2 {
+        margin-bottom: 22px;
+        font-family: var(--serif);
+        font-size: clamp(42px, 5vw, 67px);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+
+      .story-copy > p:not(.eyebrow) {
+        max-width: 380px;
+        margin-bottom: 28px;
+        color: #aaa9a2;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .newsletter {
+        padding: 99px 24px 104px;
+        text-align: center;
+      }
+
+      .newsletter .eyebrow {
+        margin-bottom: 15px;
+      }
+
+      .newsletter h2 {
+        margin-bottom: 14px;
+        font-family: var(--serif);
+        font-size: clamp(37px, 5vw, 58px);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+      }
+
+      .newsletter-copy {
+        margin-bottom: 29px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .signup-form {
+        display: flex;
+        max-width: 410px;
+        margin: 0 auto;
+        border-bottom: 1px solid rgba(240, 238, 232, 0.45);
+      }
+
+      .signup-form input {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--paper);
+        font: inherit;
+        font-size: 12px;
+      }
+
+      .signup-form input::placeholder {
+        color: #77766f;
+      }
+
+      .signup-form button {
+        flex: 0 0 auto;
+        background: transparent;
+        color: var(--paper);
+        cursor: pointer;
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .form-message {
+        min-height: 18px;
+        margin: 12px 0 0;
+        color: #d3c9b8;
+        font-size: 11px;
+      }
+
+      .site-footer {
+        padding: 38px 8.3% 26px;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: start;
+        padding-bottom: 46px;
+      }
+
+      .footer-brand {
+        display: block;
+        width: 52px;
+        height: 52px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+      }
+
+      .footer-group {
+        display: grid;
+        gap: 12px;
+      }
+
+      .footer-group span {
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .footer-group a {
+        width: fit-content;
+        color: #d2d0ca;
+        font-size: 11px;
+      }
+
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: #77766f;
+        font-size: 9px;
+        letter-spacing: 0.05em;
+      }
+
+      .footer-bottom p {
+        margin: 0;
+      }
+
+      @media (max-width: 800px) {
+        .site-header {
+          grid-template-columns: auto 1fr auto;
+          column-gap: 12px;
+          padding: 18px 5%;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 9px 5% 17px;
+          border-bottom: 1px solid var(--line);
+          background: #141413;
+        }
+
+        .nav-links.is-open {
+          display: flex;
+          flex-direction: column;
+        }
+
+        .nav-links a {
+          padding: 13px 0;
+        }
+
+        .menu-toggle {
+          display: block;
+          grid-column: 3;
+          justify-self: end;
+          justify-self: start;
+          padding: 5px 0;
+          font-size: 10px;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+        }
+
+        .hero-content {
+          padding: 0 7% 12%;
+        }
+
+        .section {
+          padding: 83px 6%;
+        }
+
+        .collection-card,
+        .collection-card img {
+          min-height: 410px;
+        }
+
+        .design-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 30px;
+        }
+
+        .story {
+          min-height: 0;
+          grid-template-columns: 1fr;
+        }
+
+        .story-image {
+          min-height: 490px;
+        }
+
+        .story-copy {
+          padding: 70px 8%;
+        }
+
+        .site-footer {
+          padding-right: 6%;
+          padding-left: 6%;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .site-header {
+          top: 0;
+        }
+
+        .wordmark img {
+          width: 44px;
+          height: 44px;
+        }
+
+        .wordmark span {
+          font-size: 10px;
+        }
+
+        .hero {
+          min-height: 760px;
+          min-height: 88svh;
+        }
+
+        .hero::before {
+          background-position: center;
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+
+        .hero::after {
+          background:
+            linear-gradient(90deg, rgba(17, 17, 16, 0.82), rgba(17, 17, 16, 0.18)),
+            linear-gradient(0deg, rgba(10, 10, 9, 0.82), rgba(10, 10, 9, 0.18) 68%);
+        }
+
+        .hero-content {
+          padding-bottom: 20%;
+        }
+
+        .hero h1 {
+          font-size: clamp(51px, 15vw, 75px);
+        }
+
+        .hero-index {
+          right: 7%;
+          bottom: 7%;
+        }
+
+        .section {
+          padding: 70px 5%;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          margin-bottom: 25px;
+        }
+
+        .collection-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .collection-card,
+        .collection-card img {
+          min-height: 440px;
+        }
+
+        .collection-card-copy {
+          right: 22px;
+          bottom: 23px;
+          left: 22px;
+        }
+
+        .design-grid {
+          gap: 25px 11px;
+        }
+
+        .design-info {
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        .story-image {
+          min-height: 390px;
+        }
+
+        .story-copy {
+          padding: 58px 7%;
+        }
+
+        .newsletter {
+          padding: 75px 7% 80px;
+        }
+
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 35px 20px;
+        }
+
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 9px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#" aria-label="Mahija home">
+        <img src="assets/mahija-emblem.png" alt="" />
+        <span>MAHIJA</span>
+      </a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#collections">Collections</a>
+        <a href="#selected-looks">Looks</a>
+        <a href="#our-story">Our story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        Menu
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">The MAHIJA atelier</p>
+          <h1 id="hero-title">A quieter kind<br />of statement.</h1>
+          <p class="hero-copy">
+            Heirloom craft, sculptural form, and pieces made to stay with you.
+          </p>
+          <a class="button button--outline" href="#collections">Discover the collection</a>
+        </div>
+        <span class="hero-index">01 — 03</span>
+      </section>
+
+      <section class="section" id="collections" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Made for the in-between</p>
+            <h2 id="collection-title">Explore the edit</h2>
+          </div>
+          <a class="text-link" href="#selected-looks">View all collections <span>→</span></a>
+        </div>
+        <div class="collection-grid">
+          <div class="collection-card">
+            <img
+              src="assets/black-velvet-look.png"
+              alt="Black velvet jacket with a gold floral brooch and patterned skirt"
+              loading="lazy"
+            />
+            <div class="collection-card-copy">
+              <p>01 / Signature pieces</p>
+              <h3>Sculpted heirlooms</h3>
+            </div>
+          </div>
+          <div class="collection-card">
+            <img
+              src="assets/ivory-sculpted-look.png"
+              alt="Sculptural ivory jacket with a richly patterned skirt"
+              loading="lazy"
+            />
+            <div class="collection-card-copy">
+              <p>02 / Made by hand</p>
+              <h3>Textile stories</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section designs-section" id="selected-looks" aria-labelledby="arrivals-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Thoughtfully selected</p>
+            <h2 id="arrivals-title">Selected looks</h2>
+          </div>
+          <a class="text-link" href="#collections">Explore collections <span>→</span></a>
+        </div>
+        <div class="design-grid">
+          <article class="design-card">
+            <div class="design-image">
+              <img
+                src="assets/embroidered-blouses.png"
+                alt="Olive blouse with golden floral embroidery, shown front and back"
+                loading="lazy"
+              />
+            </div>
+            <div class="design-info">
+              <div><h3>Embroidered blouse</h3><p>Olive / floral detail</p></div>
+            </div>
+          </article>
+          <article class="design-card">
+            <div class="design-image">
+              <img
+                src="assets/black-velvet-look.png"
+                alt="Black peplum jacket with a gold floral brooch"
+                loading="lazy"
+              />
+            </div>
+            <div class="design-info">
+              <div><h3>Black peplum jacket</h3><p>Black / gold detail</p></div>
+            </div>
+          </article>
+          <article class="design-card">
+            <div class="design-image">
+              <img
+                src="assets/ivory-sculpted-look.png"
+                alt="Ivory sculpted jacket with layered ruffle detail"
+                loading="lazy"
+              />
+            </div>
+            <div class="design-info">
+              <div><h3>Sculpted ivory jacket</h3><p>Ivory / statement tailoring</p></div>
+            </div>
+          </article>
+          <article class="design-card">
+            <div class="design-image">
+              <img
+                src="assets/rose-embroidered-look.png"
+                alt="Rose-toned embroidered blouse with a floral brooch and patterned skirt"
+                loading="lazy"
+              />
+            </div>
+            <div class="design-info">
+              <div><h3>Rose embroidered look</h3><p>Rose / patterned detail</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="story" id="our-story" aria-labelledby="story-title">
+        <div class="story-image" role="img" aria-label="Sepia portrait of a woman in an embroidered traditional outfit"></div>
+        <div class="story-copy">
+          <p class="eyebrow">Less, with intention</p>
+          <h2 id="story-title">Wear what<br />stays with you.</h2>
+          <p>
+            We believe getting dressed can feel simple. MAHIJA makes enduring
+            pieces in thoughtful materials, with considered details and room to
+            make them your own.
+          </p>
+          <a class="text-link" href="#newsletter">A little about us <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+        <p class="eyebrow">Notes from MAHIJA</p>
+        <h2 id="newsletter-title">A slower kind of inbox.</h2>
+        <p class="newsletter-copy">
+          Sign up to receive updates from MAHIJA.
+        </p>
+        <form class="signup-form">
+          <label class="sr-only" for="email-address">Email address</label>
+          <input
+            id="email-address"
+            name="email"
+            type="email"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          />
+          <button type="submit">Sign me up →</button>
+        </form>
+        <p class="form-message" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="footer-brand" href="#" aria-label="Mahija home">
+          <img src="assets/mahija-emblem.png" alt="" />
+        </a>
+        <div class="footer-group">
+          <span>Explore</span>
+          <a href="#collections">Collections</a>
+          <a href="#selected-looks">Looks</a>
+          <a href="#our-story">Our story</a>
+        </div>
+        <div class="footer-group" id="contact">
+          <span>Connect</span>
+          <a href="https://www.instagram.com/mahija_clothing/">Instagram · @mahija_clothing</a>
+          <a href="https://www.facebook.com/ikapuspitarinimahija">Facebook · @ikapuspitarinimahija</a>
+          <a href="mailto:ikapuspitarinimahija@gmail.com">ikapuspitarinimahija@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Designed with intention.</p>
+      </div>
+    </footer>
+
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+    </style>
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector("#primary-navigation");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        navigation.classList.toggle("is-open", !isOpen);
+      });
+
+      navigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menuToggle.setAttribute("aria-expanded", "false");
+          navigation.classList.remove("is-open");
+        });
+      });
+
+      document.querySelector(".signup-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.querySelector(".form-message").textContent =
+          "This demo form isn't connected to a mailing list yet.";
+      });
+    </script>
+  </body>
+</html>
